@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 東京行程規劃｜Japan Grand Prix × 家庭旅行</title>
+  <meta name="description" content="William 2027 年 2 月東京行程規劃：Japan Grand Prix 2027 似顏繪大賽（2/1–2/4）及家庭東京之旅（2/5–2/8）。" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-eyebrow">
+          <span>東京似顏繪大賽 × 家庭旅行</span>
+          <span>·</span>
+          <span class="tabular">2027 年 2 月 1 日 – 8 日</span>
+        </p>
+        <h1>2027 東京行程規劃</h1>
+        <p class="hero-sub">
+          前半段獨自出戰 <strong>Japan Grand Prix 2027</strong>（淺草 2/1–2/4），後半段與家人會合暢遊東京購物、畫材、動漫與美術館（2/5–2/8）。
+        </p>
+        <div class="hero-links">
+          <a class="hero-chip" href="https://williamn9.github.io/hk-japan-grand-prix-2027/" target="_blank" rel="noopener">
+            🇭🇰 香港隊行程網站 ↗
+          </a>
+          <a class="hero-chip" href="https://nigaoe-artist.com/2026/06/02/japan-grand-prix-2027-information/" target="_blank" rel="noopener">
+            🎨 大會官方資訊 ↗
+          </a>
+          <a class="hero-chip" href="https://www.airbnb.com/rooms/888128493510965170" target="_blank" rel="noopener">
+            🏠 Aoi House（2/1–2/4）↗
+          </a>
+        </div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-label" id="countdown-label">距離 2 月 1 日出發</span>
+        <div class="tabular">
+          <span class="countdown-num" id="countdown-days">--</span><span class="countdown-unit">天</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <div class="container nav-bar">
+      <nav class="tabs" role="tablist" aria-label="行程導覽">
+        <button class="tab-btn active" role="tab" data-tab="overview">總覽</button>
+        <button class="tab-btn" role="tab" data-tab="itinerary">每日行程</button>
+        <button class="tab-btn" role="tab" data-tab="bookings">航班與住宿</button>
+        <button class="tab-btn" role="tab" data-tab="map">景點地圖</button>
+        <button class="tab-btn" role="tab" data-tab="checklist">清單與預算</button>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn" id="btn-export" title="匯出行程備份（JSON）">匯出備份</button>
+        <button class="btn" id="btn-import" title="匯入行程備份（JSON）">匯入</button>
+        <input type="file" id="file-import" accept="application/json" hidden />
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section class="panel active" id="panel-overview">
+      <div class="kpi-grid" id="overview-kpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">行前重點提醒</h2>
+            <p class="card-sub">從 Gmail 預訂紀錄自動整理出的待辦與注意事項</p>
+          </div>
+        </div>
+        <div class="alert-list" id="overview-alerts"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">8 日行程總表（2 月 1 日 – 2 月 8 日）</h2>
+            <p class="card-sub">點擊任何日期或項目可跳至詳細行程；左右滑動查看全週。</p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <span class="pill pill-solo">比賽期 2/1–2/4</span>
+            <span class="pill pill-family">家庭期 2/5–2/8</span>
+          </div>
+        </div>
+        <div class="swim-wrap" tabindex="0">
+          <table class="swim-table" id="overview-matrix"></table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">🎨 Part 1：Japan Grand Prix 2027</h2>
+          <p class="card-sub">2 月 1 日（一）– 2 月 4 日（四）· 淺草台東區民會館 9F</p>
+          <ul style="padding-left:1.2rem;margin:0.75rem 0 0;font-size:0.92rem;">
+            <li><strong>參賽者：</strong>William Ng（參賽名：<code>williamon9</code>）· 4 日全程已確認</li>
+            <li><strong>大會時間：</strong>2/1 15:30 開門（17:00 開幕禮）；2/2–2/4 09:00–21:30；2/4 16:00 頒獎禮及閉幕派對</li>
+            <li><strong>住宿：</strong>Aoi House（淺草 4-4-9，香港隊 7 人合租，步行 7 分鐘到會場）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="card-title">👨‍👩‍👧‍👧 Part 2：家庭東京之旅</h2>
+          <p class="card-sub">2 月 5 日（五）– 2 月 8 日（一）· 4 人同行</p>
+          <ul style="padding-left:1.2rem;margin:0.75rem 0 0;font-size:0.92rem;">
+            <li><strong>同行家人：</strong>Lok Yung、Yin Ming、Yu Ni（2/5 06:20 抵達成田 T3）</li>
+            <li><strong>主題路線：</strong>秋葉原 Game Boy 復古遊戲＆《咒術／鬼滅》、新宿世界堂＆澀谷空野晚餐、豐洲 Tim Burton 展＆伊東屋、湯島梅花祭＆谷中貓街尋浪浪</li>
+            <li><strong>家庭住宿：</strong>ICI 上野新御徒町酒店（已確認：2/4–8 大床房＋2/5–8 雙床房，HK$3,961.26）</li>
+            <li><strong>全員返港：</strong>2/8 19:30 四人同乘 Jetstar <code>GK27</code> 返港</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ITINERARY -->
+    <section class="panel" id="panel-itinerary">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:0.5rem;">
+          <div>
+            <h2 class="card-title">每日詳細行程</h2>
+            <p class="card-sub">所有改動自動儲存於本機瀏覽器。點擊「＋ 新增項目」可自由增減每日安排。</p>
+          </div>
+          <div class="day-filter-bar" style="margin-bottom:0;">
+            <button class="btn btn-primary" data-day-filter="all">全部 8 日</button>
+            <button class="btn" data-day-filter="solo">比賽日（2/1–2/4）</button>
+            <button class="btn" data-day-filter="family">家庭日（2/5–2/8）</button>
+          </div>
+        </div>
+      </div>
+      <div id="itinerary-list"></div>
+    </section>
+
+    <!-- TAB 3: BOOKINGS & HOTELS -->
+    <section class="panel" id="panel-bookings">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">✈️ 航班資料（已確認）</h2>
+            <p class="card-sub">所有時間均為當地時間（香港 UTC+8／東京 UTC+9）</p>
+          </div>
+        </div>
+        <div id="flights-list"></div>
+      </div>
+
+      <div class="card" style="background:#f8fbf9;border-color:#b7d3c4;">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🚃 給太太的「成田 T3 → 淺草 Access 特快」3 步防呆攻略</h2>
+            <p class="card-sub">與 William 2/1 乘搭同一路線（免買飛，全家 iPhone Apple Wallet 預先加好 Suica / PASMO 即可拍卡入閘）</p>
+          </div>
+          <span class="pill pill-flight">約 55 分鐘 · ~¥1,370</span>
+        </div>
+        <ol style="margin:0.2rem 0 0;padding-left:1.3rem;font-size:0.92rem;display:grid;gap:0.5rem;">
+          <li><strong>T3 → T2 落 B1F：</strong>2/5 過關出成田 T3 大堂後，跟地上<strong>藍色跑道步行 10–12 分鐘</strong>（或於門口搭免費黃色接駁巴士 5 分鐘）到 <strong>Terminal 2</strong>，搭扶手電梯落 <strong>B1F「鐵道（Railways）」</strong>。</li>
+          <li><strong>認實「橙色 Access 特快」方向：</strong>拍 Suica 入<strong>京成電鐵（Keisei）</strong>閘口 → 認住<strong>橙色標誌「Access 特快（アクセス特急）」</strong>，且終點站寫住<strong>「羽田空港（Haneda）」或「西馬込（Nishi-Magome）」</strong>（⚠️ 唔好上寫「京成上野」嘅車）。成田係起點站一定有位坐！上車前 WhatsApp 話畀 William 知開車時間。</li>
+          <li><strong>過咗「押上」下一站即落車：</strong>開 Google Maps 睇住，過咗<strong>「押上（晴空塔）」</strong>站，下一個站就係<strong>「淺草（Asakusa）」</strong>！跟指示搭電梯出 <strong><code>A2b 出口</code></strong>，William 會喺地面出口接車，4 個人截 1 架的士 <strong>5–6 分鐘（~¥900–1,000）</strong>直達 ICI 酒店門口放行李補眠！</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🏠 Part 1 住宿（2/1 – 2/4 · 已確認）</h2>
+            <p class="card-sub">與香港似顏繪隊 7 位成員合租，鄰近淺草寺及會場</p>
+          </div>
+          <span class="pill pill-flight">已確認付款</span>
+        </div>
+        <div class="grid-2" id="confirmed-stay-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🏨 Part 2 家庭住宿（2/4 – 2/8 · ICI 上野新御徒町酒店・已確認）</h2>
+            <p class="card-sub">Trip.com 已付款 HK$3,961.26（HSBC Red）｜Room 1 大床房 4 晚 ＋ Room 2 雙床房 3 晚｜24h 前台免費寄行李</p>
+          </div>
+          <button class="btn" id="btn-toggle-hotel-form">＋ 新增備註／其他住宿</button>
+        </div>
+
+        <form class="inline-form" id="hotel-form" style="border-top:none;border:1px solid var(--line);border-radius:10px;margin-bottom:1rem;">
+          <div class="form-grid">
+            <label class="field">酒店名稱
+              <input type="text" name="name" placeholder="例如：上野三井花園飯店" required />
+            </label>
+            <label class="field">區域
+              <input type="text" name="area" placeholder="上野 / 新宿 / 銀座" required />
+            </label>
+            <label class="field">每晚預算（HKD）
+              <input type="number" name="price" min="0" step="50" placeholder="2000" required />
+            </label>
+            <label class="field">晚數
+              <input type="number" name="nights" min="1" max="7" value="4" required />
+            </label>
+          </div>
+          <div class="form-grid">
+            <label class="field">交通便利度
+              <input type="text" name="transit" placeholder="例如：Skyliner 直達、步行 5 分鐘" />
+            </label>
+            <label class="field">優點
+              <input type="text" name="pros" placeholder="房間空間、家庭房等" />
+            </label>
+            <label class="field">缺點／備註
+              <input type="text" name="cons" placeholder="取消政策、面積等" />
+            </label>
+            <label class="field">連結（選填）
+              <input type="url" name="url" placeholder="https://..." />
+            </label>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button type="submit" class="btn btn-primary">加入比較</button>
+            <button type="button" class="btn" id="btn-cancel-hotel-form">取消</button>
+          </div>
+        </form>
+
+        <div class="grid-3" id="hotel-candidates"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MAP -->
+    <section class="panel" id="panel-map">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">🗺️ 東京行程景點地圖</h2>
+            <p class="card-sub">涵蓋會場、淺草住宿、上野、秋葉原、新宿世界堂、原宿、澀谷、銀座伊東屋及月光莊（已排除 teamLab）</p>
+          </div>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" id="map-filters">
+            <button class="btn btn-primary" data-spot-filter="all">全部景點＆住宿</button>
+            <button class="btn" data-spot-filter="event">比賽／兩間住宿</button>
+            <button class="btn" data-spot-filter="art">畫材／梅花／展覽</button>
+            <button class="btn" data-spot-filter="anime">遊戲／動漫</button>
+            <button class="btn" data-spot-filter="shop">太太獨立小店</button>
+            <button class="btn" data-spot-filter="food">特色餐飲／貓街</button>
+            <button class="btn" data-spot-filter="transit">機場／交通</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="spot-list" id="spot-list"></div>
+          <div>
+            <div id="tokyo-map"></div>
+            <div class="map-legend">
+              <span><span class="map-legend-dot" style="background:#5b21b6;"></span>已確認住宿（Aoi House / ICI 酒店）</span>
+              <span><span class="map-legend-dot" style="background:#24496c;"></span>Day 1–4 比賽／淺草</span>
+              <span><span class="map-legend-dot" style="background:#0369a1;"></span>Day 5 湯島梅花・根津・谷中貓街</span>
+              <span><span class="map-legend-dot" style="background:#be185d;"></span>Day 6 世界堂・吉祥寺・澀谷空野</span>
+              <span><span class="map-legend-dot" style="background:#d97706;"></span>Day 7 豐洲展・伊東屋・東京站</span>
+              <span><span class="map-legend-dot" style="background:#0f766e;"></span>Day 8 秋葉原（Game Boy・咒術／鬼滅・2k540）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CHECKLIST & BUDGET -->
+    <section class="panel" id="panel-checklist">
+      <div class="grid-3" id="checklists-grid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">💴 旅程預算與開支記錄</h2>
+            <p class="card-sub">已預載 Gmail 確認之機票、參賽費及 Aoi House 費用；可即時調整匯率並新增開支</p>
+          </div>
+          <button class="btn btn-primary" id="btn-toggle-expense-form">＋ 新增開支項目</button>
+        </div>
+
+        <div class="fx-bar">
+          <span><strong>參考匯率：</strong>100 JPY ＝</span>
+          <input type="number" id="fx-rate-input" step="0.1" min="1" max="15" class="tabular" />
+          <span>HKD</span>
+          <span style="color:var(--muted);">｜</span>
+          <span id="budget-summary-inline" class="tabular"></span>
+        </div>
+
+        <form class="inline-form" id="expense-form" style="border-top:none;border:1px solid var(--line);border-radius:10px;margin-bottom:1rem;">
+          <div class="form-grid">
+            <label class="field">分類
+              <select name="category">
+                <option value="機票">機票</option>
+                <option value="住宿">住宿</option>
+                <option value="比賽">比賽</option>
+                <option value="交通">交通</option>
+                <option value="餐飲">餐飲</option>
+                <option value="購物／畫材">購物／畫材</option>
+                <option value="其他">其他</option>
+              </select>
+            </label>
+            <label class="field">項目名稱
+              <input type="text" name="title" placeholder="例如：世界堂畫材預算" required />
+            </label>
+            <label class="field">金額
+              <input type="number" name="amount" min="0" step="1" placeholder="15000" required />
+            </label>
+            <label class="field">貨幣
+              <select name="currency">
+                <option value="JPY">JPY（日圓）</option>
+                <option value="HKD">HKD（港幣）</option>
+              </select>
+            </label>
+            <label class="field">付款狀態
+              <select name="paid">
+                <option value="false">預算／待付</option>
+                <option value="true">已付款</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button type="submit" class="btn btn-primary">加入預算</button>
+            <button type="button" class="btn" id="btn-cancel-expense-form">取消</button>
+          </div>
+        </form>
+
+        <div style="overflow-x:auto;">
+          <table class="budget-table" id="budget-table"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+      <span>2027 東京行程規劃 · 資料儲存在你的瀏覽器（可隨時匯出 JSON 備份）</span>
+      <button class="btn btn-ghost" id="btn-reset">重設為預設資料</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
